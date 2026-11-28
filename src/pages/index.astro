@@ -1,0 +1,29 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/bricolage-grotesque/400.css';
+import '../styles/global.css';
+import PressHero from '../components/PressHero.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'StartFrom — Everything starts from somewhere';
+const description = 'StartFrom. Everything starts from somewhere. Start from here. A collective for builders, tinkerers and the curious.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e9e7de" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="brand-fibers" aria-hidden="true"></div>
+    <PressHero />
+    <Footer />
+    <div class="brand-grain" aria-hidden="true"></div>
+  </body>
+</html>

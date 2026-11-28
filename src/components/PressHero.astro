@@ -1,0 +1,374 @@
+---
+import wordmark from '../data/wordmark.json';
+
+const viewBox = wordmark.viewBox.join(' ');
+const aspect = `${wordmark.viewBox[2]} / ${wordmark.viewBox[3]}`;
+// Twelve receding copies of the word, cycling through the reflection trio.
+const trio = ['--sf-a', '--sf-b', '--sf-c'];
+const reflections = Array.from({ length: 12 }, (_, i) => ({
+  depth: i + 1,
+  ink: `var(${trio[i % trio.length]})`,
+}));
+// The dry-ink texture tile is sized in wordmark units (~240px at full size).
+const tile = 770;
+---
+
+<main class="press-hero" aria-label="StartFrom introduction">
+  <h1 class="sr-only">StartFrom</h1>
+  <div class="press-art">
+    <div class="press-bed">
+      <svg class="press-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="sf-word">
+            {wordmark.letters.map((l) => <path data-char={l.char} d={l.d} />)}
+          </g>
+          <filter id="sf-dry-noise" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".256 .097" numOctaves="3" seed="8" stitchTiles="stitch" />
+            <feColorMatrix type="matrix" values="0 0 0 0 .91  0 0 0 0 .90  0 0 0 0 .86  0 0 0 1.8 -.97" />
+          </filter>
+          <pattern id="sf-dry" patternUnits="userSpaceOnUse" width={tile} height={tile}>
+            <rect class="press-dry-base" width={tile} height={tile} />
+            <rect width={tile} height={tile} opacity=".6" filter="url(#sf-dry-noise)" />
+            <path
+              d="M51 378l83 3M458 253l99 3M218 595l122 3M691 80l51 3"
+              stroke="#e9e7de"
+              stroke-opacity=".27"
+              stroke-width="2.2"
+            />
+          </pattern>
+        </defs>
+      </svg>
+
+      <div class="press-word" tabindex="0" role="img" aria-label="StartFrom" style={`--word-aspect:${aspect}`}>
+        <div class="press-marks" aria-hidden="true">
+          {
+            reflections.map((r) => (
+              <svg
+                class="press-reflection"
+                viewBox={viewBox}
+                data-depth={r.depth}
+                style={`--shadow-ink:${r.ink};z-index:${12 - r.depth}`}
+                focusable="false"
+              >
+                <use href="#sf-word" />
+              </svg>
+            ))
+          }
+        </div>
+        <svg class="press-glyphs" viewBox={viewBox} aria-hidden="true" focusable="false">
+          <use href="#sf-word" fill="url(#sf-dry)" />
+        </svg>
+        <svg class="press-neon" viewBox={viewBox} aria-hidden="true" focusable="false">
+          <use href="#sf-word" />
+        </svg>
+      </div>
+
+      <div class="press-baseline" aria-hidden="true"></div>
+      <div class="press-caption-row">
+        <div class="press-tagline">
+          <p class="press-line-1">Everything starts from somewhere. Start from here.</p>
+          <p class="press-line-2">A collective for builders, tinkerers and the curious.</p>
+        </div>
+        <nav class="press-nav" aria-label="Get involved">
+          <a class="press-apply" href="https://github.com/startfromco">Join the collective</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+  .press-hero {
+    position: relative;
+    isolation: isolate;
+    flex: 1 0 640px;
+    min-height: 640px;
+    padding-top: 73px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: transparent;
+    color: var(--sf-text);
+  }
+
+  .press-art {
+    position: relative;
+    flex: 1;
+    min-height: 340px;
+  }
+
+  .press-bed {
+    position: absolute;
+    inset: 6% 4%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    transform: translateY(-50px);
+  }
+
+  .press-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .press-dry-base {
+    fill: var(--sf-ink);
+  }
+
+  /* The wordmark: sized by width, capped so tall glyphs never crowd the caption. */
+  .press-word {
+    position: relative;
+    z-index: 2;
+    width: min(80%, 1180px, calc(40svh * var(--word-aspect)));
+    aspect-ratio: var(--word-aspect);
+    cursor: crosshair;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .press-word:focus-visible {
+    outline: 1px solid var(--sf-ink);
+    outline-offset: 14px;
+  }
+
+  .press-word svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .press-glyphs {
+    z-index: 2;
+  }
+
+  .press-marks {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .press-reflection {
+    fill: var(--shadow-ink);
+    transform-origin: center center;
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0;
+    transition:
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* A quiet colored rim, layered over the print without shifting its glyphs. */
+  .press-neon {
+    z-index: 3;
+    pointer-events: none;
+    fill: none;
+    stroke: color-mix(in srgb, var(--sf-a) 60%, transparent);
+    stroke-width: 0.65px;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(-1px -0.6px 1px color-mix(in srgb, var(--sf-a) 44%, transparent))
+      drop-shadow(1px 0.5px 1px color-mix(in srgb, var(--sf-b) 46%, transparent))
+      drop-shadow(0 1.2px 1.5px color-mix(in srgb, var(--sf-c) 38%, transparent));
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .press-neon use {
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .press-art:hover .press-neon {
+      opacity: 0.8;
+    }
+  }
+
+  .press-word:focus-visible .press-neon {
+    opacity: 0.8;
+  }
+
+  .press-baseline {
+    width: 82%;
+    height: 1px;
+    flex-shrink: 0;
+    margin-top: 24px;
+    position: relative;
+    z-index: 2;
+    background: var(--sf-rule);
+    opacity: 0.55;
+  }
+
+  .press-caption-row {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: 82%;
+    margin-top: 14px;
+  }
+
+  .press-tagline {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .press-tagline p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .press-line-1 {
+    font: 400 18.2px/1.25 'Instrument Serif', Georgia, serif;
+  }
+
+  .press-line-2 {
+    margin-top: 3px !important;
+    font: 400 15.5px/1.3 'Instrument Serif', Georgia, serif;
+    color: var(--sf-muted);
+  }
+
+  .press-nav {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex: none;
+    margin-left: auto;
+  }
+
+  .press-apply {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 128px;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid #c2c0b3;
+    border-radius: 3px;
+    background: #f3f1e8;
+    box-shadow:
+      inset 0 1px 0 #ffffff85,
+      0 1px 2px #30372f0c;
+    color: #55594d;
+    text-decoration: none;
+    white-space: nowrap;
+    font: 400 17px/1 'Instrument Serif', Georgia, serif;
+    letter-spacing: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  /* Extend the compact face to a 44px touch target without enlarging the label. */
+  .press-apply::before {
+    content: '';
+    position: absolute;
+    inset: -5px -1px;
+  }
+
+  .press-apply:focus-visible {
+    outline: 2px solid #52604c;
+    outline-offset: 5px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .press-apply:hover {
+      background: #faf8ef;
+      border-color: #a8ac9b;
+    }
+  }
+
+  @media (max-height: 760px) and (min-width: 601px) {
+    .press-hero {
+      min-height: 760px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .press-hero {
+      flex-basis: 580px;
+      min-height: 580px;
+      padding-top: 0;
+    }
+    .press-art {
+      min-height: 290px;
+    }
+    .press-bed {
+      inset: 4% 0;
+      transform: translateY(-24px);
+    }
+    .press-word {
+      width: 86%;
+    }
+    .press-baseline {
+      margin-top: 22px;
+      width: 86%;
+    }
+    .press-caption-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 12px;
+      width: 86%;
+    }
+    .press-nav {
+      margin-left: 0;
+    }
+    .press-line-1 {
+      font-size: 16px;
+    }
+    .press-line-2 {
+      font-size: 14.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press-neon,
+    .press-apply {
+      transition: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .press-glyphs use {
+      fill: CanvasText;
+    }
+    .press-neon,
+    .press-marks {
+      display: none;
+    }
+    .press-baseline {
+      background: CanvasText;
+    }
+    .press-apply {
+      color: LinkText;
+      border-color: LinkText;
+      background: Canvas;
+      box-shadow: none;
+    }
+    .press-apply:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+</style>
+
+<script>
+  import { initPress } from '../scripts/press';
+  initPress();
+</script>

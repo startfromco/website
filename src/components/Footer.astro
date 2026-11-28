@@ -1,0 +1,59 @@
+<footer class="site-footer">
+  <span class="site-footer-credit">
+    An initiative by <a href="https://devvrat.cc" target="_blank" rel="noopener noreferrer">Devvrat</a>
+  </span>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 5;
+    width: min(1080px, 82%);
+    margin: 0 auto;
+    padding: 18px 0 max(18px, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .site-footer-credit {
+    white-space: nowrap;
+    font: 400 15px/1.2 'Bricolage Grotesque', system-ui, sans-serif;
+    color: color-mix(in srgb, var(--sf-text) 74%, transparent);
+  }
+
+  .site-footer-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .site-footer-credit a:focus-visible {
+    outline: 2px solid var(--sf-ink);
+    outline-offset: 5px;
+    border-radius: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-footer-credit a:hover {
+      color: var(--sf-text);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-footer {
+      width: 86%;
+      font-size: 14px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .site-footer-credit {
+      color: CanvasText;
+    }
+    .site-footer-credit a {
+      color: LinkText;
+    }
+  }
+</style>
