@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One Astro version for every site.
+catalog:
+  astro: ^7.4.13

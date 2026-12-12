@@ -1,0 +1,11 @@
+{
+  "name": "@startfrom/helpers",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./wordmark": "./wordmark.mjs"
+  },
+  "dependencies": {
+    "opentype.js": "^2.0.0"
+  }
+}
