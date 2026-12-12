@@ -1,0 +1,20 @@
+{
+  "name": "www",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "wordmark": "node scripts/build-wordmark.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "catalog:"
+  },
+  "devDependencies": {
+    "@fontsource/fraunces": "^5.3.0",
+    "@startfrom/helpers": "workspace:*"
+  }
+}
